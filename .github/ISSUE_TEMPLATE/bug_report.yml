@@ -1,0 +1,26 @@
+name: Bug report
+description: Report a broken check, script bug, or false positive inside a skill.
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Skill
+      options:
+        - performance-audit
+        - technical-seo
+        - structured-data
+        - accessibility
+        - security-headers
+        - geo-aeo
+        - wordpress-audit
+        - validate.py / CI
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Reproduction details
+      description: Include the command, sample HTML/headers, and expected vs actual output.
+    validations:
+      required: true

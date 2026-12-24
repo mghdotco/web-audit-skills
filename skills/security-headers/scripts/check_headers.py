@@ -101,7 +101,7 @@ def main() -> int:
         val = headers.get(hname, "")
         if not val and hname == "x-frame-options":
             # frame-ancestors in CSP counts as frame protection
-            csp = headers.get("content-security-policy", "")
+            csp = headers.get("content-security-policy", "").lower()
             if "frame-ancestors" in csp:
                 results.append({"control": label, "status": "PASS", "observed": "via CSP frame-ancestors", "severity": ""})
                 continue

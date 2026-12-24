@@ -21,3 +21,5 @@ jobs:
           for f in skills/*/scripts/*.py; do
             [ -e "$f" ] && python3 -m py_compile "$f"
           done
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v

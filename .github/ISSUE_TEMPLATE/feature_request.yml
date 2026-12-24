@@ -1,0 +1,14 @@
+name: Skill or check proposal
+description: Suggest a new audit skill or checklist rule.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Describe the proposed skill or check
+    validations:
+      required: true
+  - type: textarea
+    id: standard
+    attributes:
+      label: Reference specification or real-world audit evidence
