@@ -1,0 +1,23 @@
+name: Validate skills
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate SKILL.md files against the Agent Skills spec
+        run: python3 scripts/validate.py
+      - name: Syntax-check helper scripts
+        run: |
+          python3 -m py_compile scripts/validate.py
+          for f in skills/*/scripts/*.py; do
+            [ -e "$f" ] && python3 -m py_compile "$f"
+          done
